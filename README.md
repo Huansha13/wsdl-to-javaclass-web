@@ -1,27 +1,50 @@
 # WSDL to Java Generator
 
-Generador de clases Java desde archivos WSDL usando Apache CXF.
+Aplicación de escritorio para generar clases Java desde archivos WSDL usando Apache CXF.
 
 ## 🚀 Uso
 
-### Aplicación CLI
+### Aplicación de Escritorio
 ```bash
-./wsdl-to-java.sh
+java -jar ~/Desktop/WSDL2Java.jar
 ```
 
-### Maven directo
+O doble clic en `WSDL2Java.jar` en tu escritorio.
+
+## 📱 Características
+
+- ✅ **Interfaz gráfica** con tabla de archivos
+- ✅ **Multi-selección** de archivos WSDL
+- ✅ **Progreso en tiempo real**
+- ✅ **Guarda automáticamente** en Descargas
+- ✅ **ZIP con nombre del archivo** (ej: `servicio1-classes.zip`)
+
+## 🔧 Desarrollo
+
+### Compilar la aplicación
 ```bash
-mvn clean generate-sources
+mvn clean package
+cp target/wsdl2java-gui.jar ~/Desktop/WSDL2Java.jar
 ```
+
+### Modificar y recompilar
+1. **Edita** `src/main/java/com/example/wsdlgenerator/swing/WsdlSwingApp.java`
+2. **Compila**:
+   ```bash
+   bash build.sh
+   ```
+3. **Ejecuta** la nueva versión:
+   ```bash
+   java -jar ~/Desktop/WSDL2Java.jar
+   ```
 
 ## 📁 Estructura
 
 ```
 src/
-├── main/
-│   ├── java/com/example/wsdlgenerator/cli/
-│   │   └── WsdlCliApp.java
-│   └── resources/wsdl/
-│       └── *.wsdl
-└── target/generated-sources/cxf/
+└── main/
+    ├── java/com/example/wsdlgenerator/swing/
+    │   └── WsdlSwingApp.java
+    └── resources/wsdl/
+        └── *.wsdl
 ```

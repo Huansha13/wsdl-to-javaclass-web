@@ -65,7 +65,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.example.wsdlgenerator.cli.WsdlCliApp</mainClass>
+                    <mainClass>com.example.wsdlgenerator.swing.WsdlSwingApp</mainClass>
                 </configuration>
             </plugin>
             <plugin>
@@ -81,10 +81,10 @@
                         <configuration>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>com.example.wsdlgenerator.cli.WsdlCliApp</mainClass>
+                                    <mainClass>com.example.wsdlgenerator.swing.WsdlSwingApp</mainClass>
                                 </transformer>
                             </transformers>
-                            <finalName>wsdl2java</finalName>
+                            <finalName>wsdl2java-gui</finalName>
                         </configuration>
                     </execution>
                 </executions>
